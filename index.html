@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rentie | Smarter Apartment Affordability</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white font-sans">
+  <section class="min-h-screen px-6 py-10">
+    <nav class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-emerald-400">Rentie</h1>
+      <a href="#demo" class="bg-emerald-400 text-slate-950 px-5 py-2 rounded-full font-semibold hover:bg-emerald-300">
+        Try Demo
+      </a>
+    </nav>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center mt-20">
+      <div>
+        <p class="text-emerald-400 font-semibold mb-4">AI-powered rental affordability</p>
+        <h2 class="text-5xl font-bold leading-tight mb-6">
+          Know if you can truly afford your next apartment.
+        </h2>
+        <p class="text-slate-300 text-lg mb-8">
+          Rentie helps renters look beyond rent prices by estimating the hidden financial pressure of housing, utilities, debt, savings goals, and everyday expenses.
+        </p>
+        <a href="#demo" class="bg-emerald-400 text-slate-950 px-7 py-3 rounded-full font-bold hover:bg-emerald-300">
+          Calculate My Rent Score
+        </a>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl">
+        <h3 class="text-2xl font-bold mb-4">Why Rentie?</h3>
+        <ul class="space-y-4 text-slate-300">
+          <li>✅ Estimates realistic affordability</li>
+          <li>✅ Flags risky rent-to-income ratios</li>
+          <li>✅ Includes utilities, debt, and savings</li>
+          <li>✅ Gives a simple financial stress score</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-slate-950 px-6 py-20">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-4">Built for modern renters</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto mb-12">
+        Rentie is designed for students, recent graduates, and young professionals trying to make smart housing decisions before signing a lease.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border shadow-sm">
+          <h3 class="font-bold text-xl mb-3">Affordability Score</h3>
+          <p class="text-slate-600">See whether an apartment is safe, tight, or financially risky.</p>
+        </div>
+        <div class="p-6 rounded-2xl border shadow-sm">
+          <h3 class="font-bold text-xl mb-3">Hidden Cost Check</h3>
+          <p class="text-slate-600">Account for utilities, debt payments, groceries, and savings.</p>
+        </div>
+        <div class="p-6 rounded-2xl border shadow-sm">
+          <h3 class="font-bold text-xl mb-3">Lease Confidence</h3>
+          <p class="text-slate-600">Make housing decisions with clearer financial expectations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="px-6 py-20 bg-slate-100 text-slate-950">
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold mb-2">Rentie Demo App</h2>
+      <p class="text-slate-600 mb-8">
+        Enter your monthly numbers to calculate a simple apartment affordability score.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="font-semibold">Monthly Income After Taxes</label>
+          <input id="income" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 3200">
+        </div>
+
+        <div>
+          <label class="font-semibold">Monthly Rent</label>
+          <input id="rent" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 1200">
+        </div>
+
+        <div>
+          <label class="font-semibold">Estimated Utilities</label>
+          <input id="utilities" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 180">
+        </div>
+
+        <div>
+          <label class="font-semibold">Monthly Debt Payments</label>
+          <input id="debt" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 250">
+        </div>
+
+        <div>
+          <label class="font-semibold">Groceries / Transportation</label>
+          <input id="living" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 600">
+        </div>
+
+        <div>
+          <label class="font-semibold">Monthly Savings Goal</label>
+          <input id="savings" type="number" class="w-full mt-2 p-3 border rounded-xl" placeholder="Example: 300">
+        </div>
+      </div>
+
+      <button onclick="calculateScore()" class="mt-8 bg-emerald-500 text-white px-7 py-3 rounded-full font-bold hover:bg-emerald-600">
+        Calculate Score
+      </button>
+
+      <div id="result" class="mt-8 hidden p-6 rounded-2xl bg-slate-100 border">
+        <h3 class="text-2xl font-bold mb-3" id="scoreTitle"></h3>
+        <p class="text-slate-700 mb-2" id="details"></p>
+        <p class="font-semibold" id="recommendation"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-950 px-6 py-20">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-6">Our Mission</h2>
+      <p class="text-slate-300 text-lg max-w-3xl mx-auto">
+        Rentie exists to help renters avoid financial overextension. Instead of only asking whether someone qualifies for an apartment, Rentie asks whether that apartment supports a stable financial life.
+      </p>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-400 text-center py-6">
+    <p>© 2026 Rentie. A student-built FinTech concept.</p>
+  </footer>
+
+  <script>
+    function calculateScore() {
+      const income = Number(document.getElementById("income").value);
+      const rent = Number(document.getElementById("rent").value);
+      const utilities = Number(document.getElementById("utilities").value);
+      const debt = Number(document.getElementById("debt").value);
+      const living = Number(document.getElementById("living").value);
+      const savings = Number(document.getElementById("savings").value);
+
+      const result = document.getElementById("result");
+      const scoreTitle = document.getElementById("scoreTitle");
+      const details = document.getElementById("details");
+      const recommendation = document.getElementById("recommendation");
+
+      if (!income || income <= 0) {
+        result.classList.remove("hidden");
+        scoreTitle.innerText = "Please enter your income.";
+        details.innerText = "Rentie needs your monthly after-tax income to estimate affordability.";
+        recommendation.innerText = "";
+        return;
+      }
+
+      const totalHousing = rent + utilities;
+      const totalExpenses = totalHousing + debt + living + savings;
+      const leftover = income - totalExpenses;
+      const housingRatio = totalHousing / income;
+
+      let score = "";
+      let advice = "";
+
+      if (housingRatio <= 0.30 && leftover > 300) {
+        score = "Strong Fit ✅";
+        advice = "This apartment looks financially sustainable based on your inputs.";
+      } else if (housingRatio <= 0.40 && leftover >= 0) {
+        score = "Manageable, but Tight ⚠️";
+        advice = "You may be able to afford this, but unexpected expenses could create stress.";
+      } else {
+        score = "High Risk 🚨";
+        advice = "This apartment may put too much pressure on your monthly budget.";
+      }
+
+      result.classList.remove("hidden");
+      scoreTitle.innerText = score;
+      details.innerText =
+        "Estimated leftover cash: $" + leftover.toFixed(2) +
+        " | Housing-to-income ratio: " + (housingRatio * 100).toFixed(1) + "%";
+      recommendation.innerText = advice;
+    }
+  </script>
+</body>
+</html>
